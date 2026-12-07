@@ -1,0 +1,1291 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baywise · 湾里有数｜湾区跨境事务与通勤助手</title>
+<meta name="description" content="港深跨境事务与通勤规划：新增事务、行动卡与安排调整的交互设计预览。">
+<style>
+:root {
+  --ink: #17232f;
+  --primary: #233d55;
+  --primary-hover: #345a78;
+  --muted: #4e6273;
+  --line: #e1eaf2;
+  --card: #fff;
+  --sky: #e5f3ff;
+  --input: #f4f8fc;
+  --mint: #e0f5e9;
+  --green: #236048;
+  --amber: #79500f;
+  --amber-bg: #fff0c9;
+  --red: #9a393f;
+  --red-bg: #fbeded;
+  --title: 2.75rem;
+  --body: 1rem;
+  --small: .875rem;
+  --radius: 24px;
+  --shadow: 0 22px 55px -28px #416b9c50, 0 6px 20px #3d6a9a0b;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: 16px;
+  color: var(--ink);
+  line-height: 1.65;
+  background: #fcf9ef;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 4% 91%, #e5f0d8 0%, transparent 34%),
+    radial-gradient(ellipse at 94% 82%, #f9eacb 0%, transparent 37%),
+    linear-gradient(168deg, #a5d4ff 0%, #c2e5ff 27%, #e6f4ff 57%, #fffdf6 88%);
+  background-attachment: fixed;
+}
+.atmosphere { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.atmosphere::before, .atmosphere::after {
+  content: ""; position: absolute; width: 43vw; height: 24vw;
+  min-width: 310px; min-height: 160px;
+  background:
+    radial-gradient(ellipse at 21% 62%, #fff8 0 12%, transparent 32%),
+    radial-gradient(ellipse at 47% 54%, #fff9 0 18%, transparent 40%),
+    radial-gradient(ellipse at 59% 33%, #fffa 0 12%, transparent 27%),
+    radial-gradient(ellipse at 77% 56%, #fff8 0 12%, transparent 31%);
+  filter: blur(13px);
+}
+.atmosphere::before { top: 19vh; left: -14vw; transform: rotate(-9deg); }
+.atmosphere::after { top: 6vh; right: -9vw; transform: scale(-1, 1) rotate(-8deg); }
+button, input, textarea, select { font: inherit; color: inherit; }
+button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; border: 0; background: none; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+a { color: var(--primary); text-underline-offset: 4px; }
+:where(button, a, input, textarea, select):focus-visible { outline: 3px solid #4177a8; outline-offset: 3px; }
+h1 { font-size: var(--title); line-height: 1.15; letter-spacing: -.045em; margin: 8px 0 14px; font-weight: 780; overflow-wrap: anywhere; }
+h2, h3 { font-size: var(--body); line-height: 1.55; margin: 0; font-weight: 700; }
+p { margin: 0; }
+small, .small { font-size: var(--small); }
+.muted, .version { color: var(--muted); }
+.icon { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.65; fill: none; flex: none; stroke-linecap: round; stroke-linejoin: round; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.shell { min-height: 100vh; padding: 22px 28px 0; }
+.topbar {
+  position: sticky; top: 16px; z-index: 3; max-width: 1240px; min-height: 64px; margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center;
+  padding: 7px 12px 7px 14px; gap: 10px; border-radius: 999px; background: #fff;
+  box-shadow: 0 8px 30px #31557917, inset 0 0 0 1px #ffffffcf;
+}
+.brand, .profile { display: inline-flex; align-items: center; gap: 10px; width: fit-content; white-space: nowrap; }
+.brand { font-size: var(--body); font-weight: 760; letter-spacing: -.025em; }
+.brand-text { display: grid; gap: 1px; line-height: 1.2; }
+.brand-text small { font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+@media (max-width: 550px) {
+  .brand-text > span { white-space: normal; }
+  .brand-text small { white-space: normal; font-size: 10px; }
+  .topbar .brand .mark { display: none; }
+}
+.mascot-feature { background: #f8fcff; }
+.mascot-feature summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; }
+.mascot-feature summary::-webkit-details-marker { display: none; }
+.mascot-feature summary .small { display: block; margin-top: 4px; color: var(--primary); text-decoration: underline; }
+.mascot-feature .reminder-mascot { width: 106px; height: 119px; transition: translate .28s ease; }
+.mascot-feature .reminder-mascot img { width: 173px; transform: translate(-34px, -54px); }
+.mascot-feature summary:hover .reminder-mascot, .mascot-feature summary:focus-visible .reminder-mascot { translate: 0 -4px; }
+.mascot-feature ul { padding-left: 20px; margin-bottom: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .mascot-feature summary:hover .reminder-mascot, .mascot-feature summary:focus-visible .reminder-mascot { translate: none; }
+}
+.mark {
+  width: 35px; height: 35px; border-radius: 50%; display: grid; place-items: center;
+  color: #233d55; background: linear-gradient(145deg, #dff1ff, #b8dcff);
+}
+.mark .icon { width: 19px; height: 19px; }
+.nav { display: flex; align-items: center; padding: 4px; gap: 4px; border-radius: 999px; background: #f1f6fb; }
+.nav button { min-height: 36px; min-width: 72px; border-radius: 999px; padding: 5px 18px; color: #4b5e6f; font-weight: 590; transition: color .18s, background .18s; }
+.nav button:hover { background: #e1edf8; color: var(--ink); }
+.nav button.active { color: #fff; background: #162437; box-shadow: 0 3px 8px #16243724; }
+.profile { justify-self: end; padding: 4px 11px 4px 4px; min-height: 40px; border-radius: 999px; background: #eef6ff; transition: background .18s; }
+.profile:hover { background: #dcebfb; }
+.avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #cde6ff; color: #294763; font-size: var(--small); font-weight: 750; }
+.profile .small { font-weight: 610; }
+.main { min-width: 0; }
+.content { max-width: 1176px; margin: auto; padding: 44px 12px 36px; }
+.intro { margin-bottom: 29px; padding: 0; }
+.intro p { max-width: 640px; color: #3f5870; }
+.eyebrow { display: flex; align-items: center; gap: 8px; color: var(--primary); font-size: var(--small); font-weight: 650; }
+.eyebrow .icon { width: 16px; height: 16px; }
+.intro .badge-row { margin-top: 15px; }
+.pill {
+  display: inline-flex; gap: 6px; align-items: center; background: #f0f5fb; border-radius: 999px;
+  padding: 4px 11px; font-size: var(--small); white-space: nowrap; line-height: 1.6; font-weight: 600;
+  transition: color .18s, background .18s;
+}
+.pill.blue { color: #2a4b69; background: var(--sky); }
+.pill.green { color: var(--green); background: var(--mint); }
+.pill.amber { color: var(--amber); background: var(--amber-bg); }
+.pill.red { color: var(--red); background: var(--red-bg); }
+.badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.grid { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(268px, 1fr); gap: 24px; align-items: start; }
+.stack { display: grid; gap: 21px; }
+.card {
+  min-width: 0; background: var(--card); border-radius: var(--radius); padding: 34px;
+  box-shadow: var(--shadow); transition: box-shadow .2s cubic-bezier(.22,.68,.36,1), transform .2s cubic-bezier(.22,.68,.36,1);
+}
+.card.compact { padding: 29px; }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { transform: translateY(-3px); box-shadow: 0 26px 60px -26px #416b9c64, 0 8px 22px #3d6a9a0f; }
+}
+.card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 19px; }
+.feature-card { background: linear-gradient(154deg, #fff, #eaf6ff 96%); overflow: hidden; }
+.reminder-card { background: linear-gradient(148deg, #fffdf7, #fff5dd); }
+.feature-card .card-head, .reminder-card .card-head { align-items: center; }
+.feature-card .clock-display { margin: 7px 0 2px; font-size: var(--title); letter-spacing: -.065em; font-weight: 740; line-height: 1.13; font-variant-numeric: tabular-nums; }
+.commute-line { margin: 17px 0 7px; color: var(--ink); font-weight: 650; }
+.reminder-card .badge-row { margin-top: 16px; }
+.card-icon { display: inline-grid; place-items: center; background: #dcedff; color: #2b5274; width: 34px; height: 34px; border-radius: 12px; flex: none; }
+.reminder-mascot {
+  width: 42px;
+  height: 46px;
+  flex: none;
+  display: block;
+  overflow: hidden;
+  mix-blend-mode: multiply;
+}
+.reminder-mascot img {
+  width: 67px;
+  height: auto;
+  max-width: none;
+  display: block;
+  transform: translate(-13px, -21px);
+}
+.card-icon .icon { width: 17px; height: 17px; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 31px; padding: 0; list-style: none; color: var(--muted); font-size: var(--small); }
+.step { display: grid; gap: 8px; min-width: 0; }
+.step::before { content: ""; display: block; border-radius: 999px; height: 3px; background: #e4edf6; }
+.step.current { color: var(--ink); font-weight: 720; }
+.step.current::before { background: #233d55; }
+.step.done::before { background: #7badd4; }
+label { display: block; font-size: var(--small); font-weight: 650; margin-bottom: 8px; }
+.field { margin-bottom: 21px; }
+input, textarea, select { width: 100%; background: var(--input); border: 1px solid transparent; border-radius: 15px; padding: 13px 15px; line-height: 1.6; transition: background .16s, border-color .16s; }
+input:hover, textarea:hover, select:hover { border-color: #c8dcef; }
+input:focus, textarea:focus, select:focus { background-color: #f6faff; }
+textarea { min-height: 178px; resize: none; }
+#notice { display: block; min-height: 186px; padding: 20px; border: 0; border-radius: 18px; background: #f4f8fc; }
+#notice:focus { background: #eff6ff; }
+input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); flex: none; padding: 0; cursor: pointer; }
+select { appearance: none; padding-right: 38px; background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%234e6273' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 15px center; }
+.form-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.help { font-size: var(--small); color: var(--muted); margin-top: 9px; }
+.btn { display: inline-flex; gap: 8px; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 999px; min-height: 46px; font-weight: 640; transition: background .18s, color .18s, box-shadow .18s; }
+.btn.primary { color: #fff; background: #162437; box-shadow: 0 4px 12px #17283d25; }
+.btn.primary:hover { background: var(--primary-hover); }
+.open-task-button { margin-top: 12px; padding-inline: 22px; font-size: 1.0625rem; font-weight: 700; }
+.btn.secondary { background: #e9f3fb; color: #244966; }
+.btn.secondary:hover { background: #dcebf9; }
+.btn.quiet { padding: 8px 0; min-height: 40px; color: var(--primary); }
+.sample-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 12px;
+  min-height: 36px; border-radius: 999px; background: #e8f3ff; color: #294f72;
+  font-size: var(--small); font-weight: 650; white-space: nowrap; transition: background .18s;
+}
+.sample-button:hover { background: #d8eaff; }
+.sample-button .icon { width: 15px; height: 15px; }
+.sample-picker { position: relative; flex: none; }
+.sample-picker .sample-button { cursor: pointer; list-style: none; }
+.sample-picker summary::-webkit-details-marker { display: none; }
+.sample-picker .sample-chevron { display: inline-flex; transform: rotate(90deg); }
+.sample-picker[open] .sample-chevron { transform: rotate(-90deg); }
+.sample-options {
+  position: absolute; z-index: 3; inset: calc(100% + 7px) 0 auto auto;
+  width: max-content; min-width: 10rem; padding: 6px; border-radius: 14px;
+  background: #fff; border: 1px solid #dae7f2; box-shadow: 0 14px 28px #29476326;
+}
+.sample-options button { display: block; width: 100%; min-height: 44px; padding: 9px 12px; border-radius: 9px; text-align: start; }
+.sample-options button:hover, .sample-options button:focus-visible { background: #eef6ff; }
+.demo-guide {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 9px 12px;
+  margin-bottom: 17px; padding: 9px 12px; border-radius: 15px; background: #edf5fc;
+}
+.demo-guide[hidden] { display: none; }
+.demo-guide p { flex: 1 1 210px; color: #294f72; font-size: var(--small); }
+.demo-guide .btn { min-height: 40px; padding: 8px 13px; font-size: var(--small); }
+.demo-guide .guide-dismiss { margin-left: auto; }
+.schedule-guide { margin-top: 10px; }
+.profile-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 22px; }
+.profile-option { min-height: 46px; padding: 9px 8px; border: 1px solid #dce7f1; border-radius: 12px; background: #f3f8fd; color: #294f72; font-weight: 650; }
+.profile-option[aria-pressed="true"] { background: #162437; border-color: #162437; color: #fff; }
+.actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.actions.end { justify-content: flex-end; }
+.info-row { padding: 13px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.info-row:last-of-type { border: 0; }
+.info-row span:first-child { color: var(--muted); font-size: var(--small); }
+.info-row strong { font-weight: 650; overflow-wrap: anywhere; }
+.aside-note { margin-top: 16px; border-radius: 15px; padding: 14px; background: #edf5fc; font-size: var(--small); color: var(--muted); }
+.callout { padding: 17px 19px; border-radius: 17px; background: var(--amber-bg); color: var(--amber); }
+.callout p { font-size: var(--small); margin-top: 6px; }
+.callout.success { background: var(--mint); color: var(--green); }
+.callout.neutral { background: var(--sky); color: var(--primary); }
+.next-step { background: #eff7fd; padding: 18px; border-radius: 16px; }
+.next-step p { margin-top: 7px; font-size: var(--small); color: var(--muted); }
+.source { display: inline-flex; align-items: center; gap: 5px; font-size: var(--small); color: var(--primary); padding: 4px 0; min-height: 32px; }
+.source .icon { width: 15px; height: 15px; }
+.source:hover { text-decoration: underline; }
+.check-row { display: flex; gap: 13px; align-items: flex-start; padding: 17px 0; border-bottom: 1px solid var(--line); }
+.check-row:last-child { border: 0; padding-bottom: 0; }
+.check-row input { margin-top: 5px; }
+.check-body { flex: 1; }
+.check-body label { font-size: var(--body); font-weight: 550; margin: 0; cursor: pointer; }
+.check-body p { font-size: var(--small); color: var(--muted); margin-top: 4px; }
+.timeline { list-style: none; padding: 0; margin: 0; }
+.timeline li { position: relative; padding: 0 0 21px 24px; border-left: 1px solid #d7e6f4; margin-left: 6px; }
+.timeline li:last-child { padding-bottom: 0; border-color: transparent; }
+.timeline li::before { content: ""; position: absolute; left: -5px; top: 8px; width: 9px; height: 9px; background: #fff; border: 2px solid #8aafd0; border-radius: 50%; }
+.timeline li:first-child::before { background: var(--primary); border-color: var(--primary); }
+.timeline p, .schedule p { color: var(--muted); font-size: var(--small); margin-top: 4px; }
+.schedule { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 13px; align-items: start; border-bottom: 1px solid var(--line); padding: 14px 0; }
+.schedule:last-child { border: 0; }
+.schedule time { font-size: var(--small); font-weight: 690; color: var(--primary); }
+.sep { height: 1px; background: var(--line); margin: 22px 0; }
+.empty { padding: 30px; text-align: center; display: grid; justify-items: center; gap: 16px; }
+.route {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 4px 14px;
+  width: 100%; text-align: left; background: #f5f9fd; border: 1px solid transparent;
+  border-radius: 16px; padding: 17px 18px; margin-top: 14px;
+  transition: background .18s, border-color .18s, box-shadow .18s, transform .18s;
+}
+.route:hover { background: #edf6ff; }
+.route[aria-pressed="true"] { border-color: #7199bd; background: #f3f9ff; box-shadow: 0 6px 16px #2d5b9012; transform: translateY(-2px); }
+.route-name { grid-column: 1; font-weight: 700; }
+.route-aside {
+  display: grid; grid-area: 1 / 2 / span 3; justify-items: center;
+  align-content: start; gap: 5px;
+}
+.route .pill { padding: 2px 9px; }
+/* Show each pose from the supplied sheet without its caption. */
+.route-mascot {
+  height: 72px; aspect-ratio: 530 / 750;
+  background: url('/assets/liu-kanshan-route-poses.webp') var(--pose-x, 91.9%) 46.2% / auto 183.07% no-repeat;
+  mix-blend-mode: multiply;
+}
+.route-mascot.relaxed { --pose-x: 52%; }
+.route-mascot.rushing { --pose-x: 7%; aspect-ratio: 647 / 750; }
+.route-time { grid-column: 1; font-size: var(--title); line-height: 1.13; font-weight: 760; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.route-time span { font-size: var(--small); font-weight: 550; letter-spacing: 0; color: var(--muted); }
+.route-meta { grid-column: 1; font-size: var(--small); color: var(--muted); margin-top: 3px; }
+.route-detail { margin-top: 20px; padding-top: 17px; border-top: 1px solid var(--line); }
+.route-detail .card-head { flex-wrap: wrap; margin-bottom: 8px; }
+.route-segments { margin: 0; padding: 0; list-style: none; }
+.route-segments li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 12px; padding: 6px 0; }
+.route-segments li + li { border-top: 1px solid var(--line); }
+.route-minutes { white-space: nowrap; color: var(--primary); font-size: var(--small); font-weight: 650; font-variant-numeric: tabular-nums; }
+.route-departure { color: var(--muted); font-size: var(--small); margin-top: 8px; }
+.community-experience {
+  margin-top: 22px; padding: 16px 18px; border: 1px solid #dae9f3;
+  border-radius: 16px; background: #f5faff;
+}
+.community-experience h3 { margin: 4px 0 6px; }
+.community-experience > div > p:not(.small) { color: #30495f; }
+.community-kicker { color: #295779; font-weight: 700; }
+.community-meta { margin: 9px 0 0; color: var(--muted); }
+.community-attribution { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; row-gap: 4px; }
+.community-link {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 4px 11px;
+  border-radius: 999px; background: #e2f0ff; color: #14518a;
+  font-weight: 740; text-decoration: underline; text-underline-offset: .18em;
+}
+.community-link:hover { background: #cfe5fc; color: #0d3d69; }
+.community-link:focus-visible { outline: 2px solid #14518a; outline-offset: 2px; }
+.community-experience details { margin-top: 12px; padding-top: 12px; border-top: 1px solid #dbe8f3; }
+.community-experience summary { color: var(--primary); cursor: pointer; font-size: var(--small); font-weight: 650; }
+.community-experience details[open] summary { margin-bottom: 10px; }
+.community-experience .btn { margin-top: 10px; min-height: 36px; font-size: var(--small); }
+.route-segments li[data-community-highlight], .route-buffer[data-community-highlight] {
+  border-radius: 8px; background: #e8f4fc; color: #173953; font-weight: 700;
+}
+.route-segments li[data-community-highlight] { padding-inline: 8px; }
+.route-buffer[data-community-highlight] { padding: 4px 8px; }
+.route-segments li:focus, .route-buffer:focus { outline: 2px solid #5686ac; outline-offset: 2px; scroll-margin-top: 96px; }
+@media (max-width: 480px) {
+  .route { padding-inline: 12px; column-gap: 8px; }
+  .route .pill { padding-inline: 6px; font-size: .75rem; }
+  .route-mascot { height: 60px; }
+}
+.modal-backdrop { position: fixed; inset: 0; background: #122b4659; backdrop-filter: blur(4px); z-index: 10; display: flex; justify-content: flex-end; opacity: 0; transition: opacity .18s; }
+.modal-backdrop.open { opacity: 1; }
+.drawer { background: #fff; width: min(500px, 100%); height: 100%; display: flex; flex-direction: column; padding: 32px; box-shadow: -10px 0 45px #17283d1f; transform: translateX(18px); transition: transform .18s; overflow-y: auto; }
+.open .drawer { transform: translateX(0); }
+.drawer-head { display: flex; justify-content: space-between; gap: 16px; align-items: start; margin-bottom: 22px; }
+.drawer h2 { font-size: var(--title); line-height: 1.2; letter-spacing: -.04em; }
+.drawer-body { flex: 1; }
+.drawer .actions { position: sticky; bottom: -32px; padding-bottom: 24px; background: #fff; }
+.close { width: 40px; height: 40px; display: grid; place-items: center; background: #edf5fb; border-radius: 999px; color: var(--primary); flex: none; }
+.close:hover { background: #dcebf9; }
+.checkbox-label { display: flex; gap: 10px; align-items: flex-start; font-size: var(--body); font-weight: 400; cursor: pointer; margin: 8px 0 20px; }
+.checkbox-label input { margin-top: 4px; }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #162437; color: #fff; border-radius: 999px; padding: 12px 20px; font-size: var(--small); z-index: 20; box-shadow: var(--shadow); max-width: 90%; width: max-content; }
+.version { font-size: var(--small); }
+.bottomnote { font-size: var(--small); color: var(--muted); margin-top: 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.field-tag, .count { font-size: var(--small); font-weight: 400; color: var(--muted); }
+.field-tag { margin-left: 5px; }
+@media (max-width: 920px) {
+  .grid { gap: 18px; grid-template-columns: minmax(0, 1.8fr) minmax(234px, 1fr); }
+  .card { padding: 28px; }
+  .card.compact { padding: 24px; }
+}
+@media (max-width: 720px) {
+  :root { --title: 2.25rem; }
+  .shell { padding: 12px 16px 0; }
+  .topbar { top: 10px; min-height: 57px; padding: 6px 8px; gap: 5px; }
+  .content { padding: 32px 0 26px; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .grid > aside { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .nav button { min-width: 52px; min-height: 36px; padding: 3px 10px; font-size: var(--small); }
+  .brand, .profile { gap: 5px; }
+  .brand .mark { width: 28px; height: 28px; }
+  .mark .icon { width: 16px; height: 16px; }
+  .brand { font-size: var(--small); }
+  .profile { padding: 3px; min-height: 36px; }
+  .profile .small { display: none; }
+  .avatar { width: 30px; height: 30px; }
+  .drawer { position: absolute; bottom: 0; height: auto; max-height: 92dvh; padding: 24px; border-radius: 24px 24px 0 0; transform: translateY(18px); }
+  .open .drawer { transform: translateY(0); }
+  .drawer .actions { bottom: -24px; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 480px) {
+  .shell { padding-inline: 12px; }
+  .nav { gap: 1px; padding: 3px; }
+  .nav button { min-width: 43px; padding-inline: 7px; }
+  .brand .mark { display: none; }
+  .intro { margin-bottom: 23px; padding-inline: 5px; }
+  .grid > aside { grid-template-columns: minmax(0, 1fr); }
+  .card, .card.compact { padding: 24px; }
+  .form-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .actions > .btn { flex: 1; }
+  .actions > .small { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .card:hover, .route[aria-pressed="true"], .drawer, .open .drawer { transform: none; }
+}
+
+/* Action plan */
+.intro.action-intro h1 {
+  color: #172b3c;
+  letter-spacing: -.045em;
+}
+.action-intro .pill {
+  border: 1px solid #ffffff80;
+  box-shadow: 0 5px 11px -6px #31587860;
+}
+.action-intro .badge-row { gap: 9px; }
+.task-grid > .stack { gap: 24px; }
+.task-grid .card {
+  border: 1px solid #ffffffb3;
+  transition: border-color .23s ease, box-shadow .23s ease, transform .23s ease;
+}
+.task-grid .card h2 { font-size: 1.0625rem; }
+.task-grid .card .card-head { margin-bottom: 19px; }
+.task-grid .next-step h3 { font-size: 1.125rem; color: #1b394e; }
+.task-grid :where(.next-step, .timeline, .schedule, .task-side) p { color: #4a6274; }
+.task-side .timeline-card {
+  border-radius: 22px;
+  box-shadow: 0 17px 38px -23px #31587950, 0 4px 15px #36577c0b;
+}
+.task-side .timeline li:first-child h3 { color: #19384e; }
+.task-side .timeline li:first-child::before { box-shadow: 0 0 0 3px #e7f3faff; }
+.task-side .commute-card {
+  border-color: #ffffffb0;
+  background: #f8fbfdf5;
+  border-radius: 19px;
+  box-shadow: 0 15px 31px -21px #3b687a49, inset 0 1px #ffffffba;
+}
+@supports (backdrop-filter: blur(1px)) {
+  .task-side .commute-card {
+    background: #fafdffab;
+    backdrop-filter: blur(9px);
+  }
+}
+.task-side .progress-card {
+  border-color: #f7fbfd;
+  background: linear-gradient(155deg, #fdfefe, #eff7fbbf);
+  border-radius: 17px 21px 21px 21px;
+  box-shadow: 0 14px 34px -23px #31587960;
+  padding-block: 25px 22px;
+}
+.task-side .progress-card h2 { color: #19384c; }
+.task-side .progress-card .source {
+  margin-top: 1px;
+  padding: 3px 11px;
+  border: 1px solid #dce8ef;
+  border-radius: 999px;
+  color: #244861;
+  font-weight: 650;
+  background: #fafdffb8;
+}
+.task-side .progress-card .source:hover { border-color: #a7c7db; background: #fff; }
+.task-side .progress-card p { overflow-wrap: anywhere; }
+.task-grid .schedule {
+  grid-template-columns: 5rem minmax(0, 1fr);
+  padding-block: 16px;
+  align-items: baseline;
+}
+.task-grid .schedule-clock {
+  font-size: 1.25rem;
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -.03em;
+  white-space: nowrap;
+  color: #1d4058;
+  font-variant-numeric: tabular-nums;
+}
+.task-grid .schedule-date { font-size: 1.0625rem; font-weight: 750; color: #1a3448; }
+.task-grid .schedule-caption { color: #4e6273; font-size: var(--small); font-weight: 500; }
+.task-grid .schedule-away { font-size: var(--body); letter-spacing: 0; }
+.callout.danger { color: #8d303a; background: #fbecee; }
+
+.conflict-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(10rem, .88fr);
+  gap: 14px 18px;
+  align-items: center;
+  background: #fff9f9;
+  border: 1px solid #f0d7db;
+  border-inline-start: 3px solid #b8525e;
+  border-radius: 9px 17px 17px 9px;
+  padding: 18px 18px 18px 16px;
+}
+.conflict-summary h3 {
+  color: #862e38;
+  font-size: clamp(1.15rem, 1.85vw, 1.55rem);
+  line-height: 1.3;
+  letter-spacing: -.03em;
+  margin: 6px 0;
+}
+.conflict-summary p { color: #714b53; }
+.conflict-summary .btn { margin-top: 12px; min-height: 39px; padding: 7px 15px; font-size: var(--small); }
+.conflict-times { margin: 0; padding: 4px 11px; background: #f9edef; border-radius: 12px; }
+.conflict-times div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 3px 12px; padding-block: 8px; }
+.conflict-times div + div { border-top: 1px solid #eed8dc; }
+.conflict-times dt { color: #744f56; font-size: var(--small); overflow-wrap: anywhere; }
+.conflict-times dd { margin: 0; color: #82333d; font-size: 1.15rem; font-weight: 740; line-height: 1.35; letter-spacing: -.04em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.conflict-summary.pulse { animation: conflict-pulse 680ms ease-out 1; }
+@keyframes conflict-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 #bb546300; }
+  40% { box-shadow: 0 0 0 5px #bb546318; }
+}
+@media (min-width: 921px) {
+  .task-side .commute-card { margin-inline-start: 10px; }
+  .task-side .progress-card { margin-inline-end: 7px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .task-grid .card:hover {
+    border-color: #d5e6f0;
+    box-shadow: 0 23px 46px -22px #37618247, 0 5px 15px #375b7b0f;
+    transform: translateY(-3px);
+  }
+  .action-intro .pill { transition: box-shadow .22s ease, transform .22s ease; }
+  .action-intro .pill:hover { transform: translateY(-2px); box-shadow: 0 7px 15px -6px #3158786b; }
+}
+@media (max-width: 720px) {
+  .task-grid > .stack { gap: 16px; }
+  .task-grid > .task-side { align-items: start; }
+}
+@media (max-width: 480px) {
+  .conflict-summary { grid-template-columns: minmax(0, 1fr); }
+  .task-grid .schedule { grid-template-columns: 4rem minmax(0, 1fr); gap: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .task-grid .card:hover, .action-intro .pill:hover { transform: none; }
+}
+</style>
+</head>
+<body data-ai="off"><div id="app"></div><div id="overlays"></div><div id="announce" class="sr-only" aria-live="polite"></div>
+<script>
+const icons={home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>',task:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h3"/>',train:'<rect x="5" y="3" width="14" height="15" rx="4"/><path d="M5 10h14M9 21l2-3m4 3-2-3M9 14h.01M15 14h.01"/>',link:'<path d="M10 13a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l2-2"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-12 5h.01M13 16h.01"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',check:'<path d="m5 12 4 4L19 6"/>',plus:'<path d="M12 5v14M5 12h14"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',chevron:'<path d="m9 5 7 7-7 7"/>',edit:'<path d="m15 5 4 4M4 20l4-1L20 7a2 2 0 0 0-3-3L5 16Z"/>',layers:'<path d="m12 3 9 5-9 5-9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>'};
+const icon=(n)=>`<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">${icons[n]||icons.task}</svg>`;
+const sample='我住深圳福田，在香港湾仔上班，工作日 09:30 到岗。香港续期已经获批，我准备更新相关签注。计划 2026-12-08 上午 09:00—10:00 去办理，还没确认办理渠道和具体材料。';
+const defaults={text:sample,created:false,stage:'input',title:'续期获批后的签注更新',date:'2026-12-08',start:'09:00',end:'10:00',work:'09:30',off:false,saved:false,checks:[false,false,false],status:'准备中',channel:'待确认',home:'深圳福田',office:'香港湾仔',note:'',selectedRoute:'mtr',draftAnalysis:null,taskAnalysis:null,reviewFields:null,demoGuide:''};
+let state={...defaults},view='new',modal=null,previousFocus=null;try{const saved=JSON.parse(localStorage.getItem('gba-design-v01'));if(saved)state={...defaults,...saved}}catch(e){};
+const profileKey = 'baywise-demo-profile';
+const profiles = { hk: { name: '晓宁', initial: '宁', area: '港深' }, macau: { name: '阿晴', initial: '晴', area: '珠澳' } };
+let demoRegion = 'hk';
+try { if (localStorage.getItem(profileKey) === 'macau') demoRegion = 'macau'; } catch {}
+if (demoRegion === 'macau') view = 'macau-input';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const persist=()=>{try{localStorage.setItem('gba-design-v01',JSON.stringify(state))}catch(e){}};
+const dateLabel=v=>v?new Date(v+'T12:00:00').toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'short'}):'日期待确认';
+const conflict=(s=state)=>!s.off&&!!s.start&&!!s.end&&!!s.work&&s.start<=s.work&&s.end>s.work;
+const readyCount=()=>state.checks.filter(Boolean).length;
+const sourceBtn=(action='source')=>`<button class="source" data-action="${action}">${icon('link')}查看依据</button>`;
+const pill=(t,c='blue')=>`<span class="pill ${c}">${t}</span>`;
+function header(eyebrow,title,description,badges='',className=''){return `<header class="intro ${className}"><div><div class="eyebrow">${icon('layers')}${eyebrow}</div><h1>${title}</h1><p>${description}</p>${badges?`<div class="badge-row">${badges}</div>`:''}</div></header>`}
+function profileCard(){return `<section class="card compact"><div class="card-head"><h2>你的跨境日常</h2><button class="source" data-action="profile">编辑</button></div><div class="info-row"><span>居住地</span><strong>${esc(state.home)}</strong></div><div class="info-row"><span>工作地</span><strong>${esc(state.office)}</strong></div><div class="info-row"><span>到岗时间</span><strong>${esc(state.work)}</strong></div><div class="aside-note">沿用档案里的信息，处理新事务时不用重复填写。</div></section>`}
+function progressSteps(current = state.stage === 'review' ? 1 : 0) {
+  const steps = ['输入事项', '核对信息', '行动计划'];
+  const items = steps.map((label, index) => {
+    const style = index === current ? 'current' : index < current ? 'done' : '';
+    const marker = index === current ? ' aria-current="step"' : '';
+    return `<li class="step ${style}"${marker}>${index + 1}. ${label}</li>`;
+  }).join('');
+  return `<ol class="steps" aria-label="事务进度">${items}</ol>`;
+}
+
+function commuteSnapshot() {
+  return `
+    <section class="card compact feature-card">
+      <div class="card-head">
+        <h2>工作日到岗</h2>
+        <span class="card-icon">${icon('train')}</span>
+      </div>
+      <p class="clock-display">${esc(state.work)}</p>
+      <p class="commute-line">${esc(state.home)} → ${esc(state.office)}</p>
+      <button class="source" data-action="profile">${icon('edit')}编辑档案</button>
+    </section>`;
+}
+
+function mascotMark() {
+  return '<span class="reminder-mascot" aria-hidden="true"><img src="/assets/liu-kanshan.webp" alt="" width="1280" height="1707"></span>';
+}
+
+function samplePicker() {
+  return `<details class="sample-picker">
+    <summary class="sample-button">${icon('task')}填入示例<span class="sample-chevron">${icon('chevron')}</span></summary>
+    <div class="sample-options">
+      <button type="button" data-action="load-hk-sample">港深示例 · 晓宁</button>
+      <button type="button" data-action="load-macau-sample">珠澳示例 · 阿晴</button>
+    </div>
+  </details>`;
+}
+
+function shouldShowDemoGuide() {
+  const text = state.text.trim();
+  return !state.created && !state.demoGuide && (!text || text === sample);
+}
+
+function inputView() {
+  return header(
+    '晓宁，你好 · 港深跨城',
+    '把通知，变成下一步。',
+    '贴上收到的通知，理清要办的事，再看看它会不会影响上班。'
+  ) + `
+    <div class="grid">
+      <section class="card">
+        ${progressSteps()}
+        <div class="card-head">
+          <h2>这次要处理什么？</h2>
+          ${samplePicker()}
+        </div>
+        <div class="demo-guide" id="demo-guide"${shouldShowDemoGuide() ? '' : ' hidden'}>
+          <p>试一下港深示例，看看办事时间会不会撞上上班。</p>
+          <button class="btn secondary" data-action="start-demo-guide">试用港深示例</button>
+          <button class="btn quiet guide-dismiss" data-action="dismiss-demo-guide" aria-label="关闭试用提示">关闭提示</button>
+        </div>
+        <label for="notice">通知或个人备注</label>
+        <textarea id="notice" maxlength="1200" placeholder="例如：续期已经获批，想安排签注更新，但担心和上班时间冲突……">${esc(state.text)}</textarea>
+        <p class="help">知道计划日期的话，可以一起写上。</p>
+        <div class="actions">
+          ${document.body.dataset.ai === 'on' ? '<span class="small muted">整理会将通知文本发送至知乎直答，请使用示例或去标识文本。</span>' : '<span class="small muted">示例内容可修改，无需真实证件。</span>'}
+          <button class="btn primary" data-action="organize">帮我整理</button>
+        </div>
+      </section>
+      <aside class="stack">
+        ${commuteSnapshot()}
+        <section class="card compact reminder-card">
+          <div class="card-head">
+            <h2>待确认提醒</h2>
+            ${mascotMark()}
+          </div>
+          <p>收到续期获批通知后，还要核对办理渠道与可用时段。</p>
+          <div class="badge-row">${pill('待确认时间', 'amber')}${pill('港深跨城')}</div>
+        </section>
+      </aside>
+    </div>`;
+}
+const confirmationLabels = {
+  category: '核对身份与证件类别',
+  channel: '确认办理渠道',
+  materials: '核对适用材料',
+  appointment: '确认是否要预约',
+  timing: '确认可办理的日期和时段',
+};
+
+function noticeAnalysis(result) {
+  if (!result) return '';
+  return `<section class="card compact">
+    <div class="card-head"><h2>通知整理</h2>${pill('知乎直答')}</div>
+    ${result.facts.length ? `<h3>输入里已提到</h3><ul class="small">${result.facts.map(fact => `<li>${esc(fact)}</li>`).join('')}</ul>` : ''}
+    ${result.toVerify.length ? `<h3>待确认</h3><ul class="small">${result.toVerify.map(key => `<li>${esc(confirmationLabels[key])}</li>`).join('')}</ul>` : ''}
+  </section>`;
+}
+
+function reviewView(){const draft=state.reviewFields??state;return header('港深 · 新增事务','先确认这几件事。','核对整理出的信息；不确定的条件可以保留，行动卡会提醒你继续核实。')+`<div class="grid"><section class="card">${progressSteps()}<div class="field"><label for="task-title">事务名称 <span class="field-tag">可修改</span></label><input id="task-title" value="${esc(draft.title)}"></div><div class="form-row"><div class="field"><label for="task-home">居住地 <span class="field-tag">确认后更新通勤</span></label><input id="task-home" maxlength="60" value="${esc(draft.home??state.home)}"></div><div class="field"><label for="task-office">工作地</label><input id="task-office" maxlength="60" value="${esc(draft.office??state.office)}"></div></div><div class="form-row"><div class="field"><label for="task-date">计划办理日期 <span class="field-tag">你的计划</span></label><input id="task-date" type="date" value="${draft.date}"></div><div class="field"><label for="task-work">到岗时间 <span class="field-tag">来自档案</span></label><input id="task-work" type="time" value="${draft.work}"></div></div><div class="form-row"><div class="field"><label for="task-start">计划开始</label><input id="task-start" type="time" value="${draft.start}"></div><div class="field"><label for="task-end">计划结束</label><input id="task-end" type="time" value="${draft.end}"></div></div><div class="callout neutral"><h3>办理渠道与时段尚未确认</h3><p>这里记录的是你的候选计划，后续还需核对是否适用、是否需要预约。</p></div><div class="actions"><button class="btn secondary" data-action="back-input">返回修改原文</button><button class="btn primary" data-action="create">确认并生成行动卡</button></div></section><aside class="stack">${profileCard()}<section class="card compact"><h2>原始内容</h2><p class="small muted" style="margin-top:12px;white-space:pre-wrap">${esc(state.text)}</p></section>${noticeAnalysis(state.draftAnalysis)}</aside></div>`}
+function scheduleAlert(){return conflict()?`<div class="callout"><h3>办理时间与上班重叠</h3><p>${dateLabel(state.date)} ${state.start}—${state.end}，与 ${state.work} 到岗直接冲突。可以调整日期，或先确认当天的工作安排。</p></div>`:`<div class="callout success"><h3>${state.off?'当天已确认不出勤':'未发现直接时间重叠'}</h3><p>${state.off?'不再为这一天默认安排上班通勤。':'还需结合交通时间核对能否按时到达。'}办理渠道与时段仍待核对。</p></div>`}
+let visibleConflict = null;
+
+function taskScheduleAlert(hasConflict) {
+  if (!hasConflict) {
+    visibleConflict = null;
+    return scheduleAlert();
+  }
+
+  const key = [state.date, state.start, state.end, state.work].join('/');
+  const firstAppearance = key !== visibleConflict;
+  visibleConflict = key;
+  const showSampleTip = state.demoGuide !== 'dismissed' && state.text === sample
+    && ['date', 'start', 'end', 'work'].every(field => state[field] === defaults[field]);
+  return `<section class="conflict-summary${firstAppearance ? ' pulse' : ''}" aria-labelledby="schedule-summary-title">
+    <div>
+      ${pill('时间冲突', 'red')}
+      <h3 id="schedule-summary-title">办理时间与上班重叠</h3>
+      <p class="small">${dateLabel(state.date)} · 可以调整日期，或先确认当天的工作安排。</p>
+      ${showSampleTip ? '<p class="small schedule-guide">试把办理时段改到 11:00–12:00，再保存候选安排。</p>' : ''}
+      <button class="btn primary" data-action="schedule">调整安排</button>
+    </div>
+    <dl class="conflict-times">
+      <div><dt>计划办理</dt><dd>${state.start}–${state.end}</dd></div>
+      <div><dt>${esc(state.office)}到岗</dt><dd>${state.work}</dd></div>
+    </dl>
+  </section>`;
+}
+
+function taskView() {
+  const hasConflict = conflict();
+  return header(
+    '港深 · 事务行动卡',
+    esc(state.title),
+    '先把准备工作理清。办理条件和时间安排，分开确认、一起跟进。',
+    pill(state.status) + pill('办理时段待确认', 'amber') + pill('港深跨城'),
+    'action-intro'
+  ) + `
+    <div class="grid task-grid">
+      <div class="stack">
+        <section class="card">
+          ${progressSteps(2)}
+          <div class="card-head"><h2>现在先做什么</h2>${sourceBtn()}</div>
+          <div class="next-step">
+            <h3>确认办理渠道和可用时段</h3>
+            <p>查看适用于你的办理要求，再确认是否需要到现场、是否需要预约。已有资料可以先整理起来。</p>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-head">
+            <h2>办理与出勤安排</h2>
+            ${hasConflict ? '' : `<button class="source" data-action="schedule">${icon('edit')}调整安排</button>`}
+          </div>
+          ${taskScheduleAlert(hasConflict)}
+          <div class="schedule">
+            <time class="schedule-clock" datetime="${state.start}">${state.start}</time>
+            <div>
+              <h3><time class="schedule-date" datetime="${state.date}">${dateLabel(state.date)}</time><span class="schedule-caption"> · 计划办理</span></h3>
+              <p>结束时间 ${state.end} · 时段待确认</p>
+            </div>
+          </div>
+          <div class="schedule">
+            ${state.off ? '<span class="schedule-clock schedule-away">休假</span>' : `<time class="schedule-clock" datetime="${state.work}">${state.work}</time>`}
+            <div>
+              <h3>${state.off ? '当天不出勤' : esc(state.office) + '到岗'}</h3>
+              <p>${state.off ? '由你确认的个人安排' : '来自工作档案'}</p>
+            </div>
+          </div>
+          <div class="actions">
+            <span class="small muted">${state.saved ? '候选安排已保存' : '检查后再保存候选安排'}</span>
+            <button class="btn secondary" data-action="schedule">调整办理时间</button>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-head"><h2>已有资料整理 <span class="count" id="material-count">${readyCount()} / 3</span></h2>${pill('示例清单')}</div>
+          <p class="small muted">先整理你提及的资料，正式要求以适用办理渠道为准。</p>
+          ${['香港续期获批相关文件', '往来证件及相关信息', '已确认的办理渠道或预约记录'].map((title, index) => `
+            <div class="check-row">
+              <input id="check-${index}" type="checkbox" data-material="${index}" ${state.checks[index] ? 'checked' : ''}>
+              <div class="check-body">
+                <label for="check-${index}">${title}</label>
+                <p>${['确认文件是否保存完整、方便查阅', '核对信息，暂不需要上传证件', '尚未确认时，可以先保留待办'][index]}</p>
+              </div>
+            </div>`).join('')}
+        </section>
+      </div>
+      <aside class="stack task-side">
+        <section class="card compact timeline-card">
+          <div class="card-head"><h2>接下来的步骤</h2></div>
+          <ol class="timeline">
+            <li><h3>核对办理条件</h3><p>确认渠道、材料与可用时间</p></li>
+            <li><h3>安排办理时间</h3><p>与出勤和通勤一起检查</p></li>
+            <li><h3>按官方渠道办理</h3><p>保存回执，记录结果</p></li>
+          </ol>
+        </section>
+        <section class="card compact commute-card">
+          <h2>一起看看通勤</h2>
+          <p class="small muted" style="margin:12px 0 16px">${state.off ? '这一天不出勤。你仍可以查看其他工作日的常用路线。' : '比较整段行程，看看知友通勤时把哪些等候和接驳算了进去。'}</p>
+          <button class="btn secondary" data-action="commute">查看通勤方案</button>
+        </section>
+        <section class="card compact progress-card">
+          <h2>进度记录</h2>
+          <p class="small muted" style="margin:12px 0">${state.note ? esc(state.note) : '准备完成后，可记录实际提交或办理结果。'}</p>
+          <button class="source" data-action="progress">记录办理进度</button>
+        </section>
+        ${noticeAnalysis(state.taskAnalysis)}
+      </aside>
+    </div>`;
+}
+function homeView(){return header('港深 · 今日安排','下一步，一眼就清楚。','常用通勤和跨境待办，放在一起安排。')+`<div class="grid"><div class="stack">${state.created?`<section class="card"><div class="card-head"><h2>需要留意</h2>${pill(state.saved?'已保存候选安排':'有安排待检查',state.saved?'green':'amber')}</div>${scheduleAlert()}<div class="actions"><span>${esc(state.title)}</span><button class="btn primary" data-action="open-task">继续处理</button></div></section><section class="card"><div class="card-head"><h2>下一步待办</h2>${pill(state.status)}</div><div class="next-step"><h3>核对办理渠道与时段</h3><p>${dateLabel(state.date)} · 已整理 ${readyCount()} 项资料</p></div></section>`:`<section class="card empty">${icon('task')}<h2>从一件具体事务开始</h2><p class="muted">把通知贴进来，先理清材料与时间安排。</p><button class="btn primary" data-action="new">新增事务</button></section>`}<section class="card"><div class="card-head"><h2>常用通勤</h2><button class="source" data-action="commute">查看方案</button></div><h3>${esc(state.home)} · ${esc(state.office)}</h3><p class="small muted" style="margin-top:8px">工作日 ${state.work} 到岗 · 比较口岸、接驳和进站准备</p></section>${macau.task ? macauEntry() : ''}</div><aside class="stack">${profileCard()}<section class="card compact"><div class="card-head"><h2>近期安排</h2>${mascotMark()}</div><p class="small muted" style="margin-top:12px">${state.created?dateLabel(state.date)+' · '+(state.saved?'候选办理安排':'待检查的办理安排'):'还没有保存的办理安排。'}</p></section></aside></div>`}
+function listView(){return header('湾区 · 我的事务','每件事，都有下一步。','从准备材料到记录结果，保留每一次确认。')+`<section class="card"><div class="card-head"><h2>待处理事务</h2><button class="btn primary" data-action="new">${icon('plus')}新增事务</button></div>${state.created?`<div class="next-step"><div class="card-head"><h3>${esc(state.title)}</h3>${pill(state.status)}</div><p>${dateLabel(state.date)} · 下一步：确认办理渠道与时段</p><button class="btn primary open-task-button" data-action="open-task">查看行动卡</button></div>`:`<div class="empty"><p class="muted">还没有创建事务，可以先载入示例体验。</p><button class="btn secondary" data-action="new">从示例开始</button></div>`}</section>` + macauEntry()}
+
+function macauEntry() {
+  return `<section class="card compact" style="margin-top:20px">
+    <div class="card-head"><h2>珠澳示例 · 澳门外雇证续期</h2>${mascotMark()}</div>
+    <p class="small muted">${macau.task?.saved ? '已保存候选安排：'+dateLabel(macau.task.date)+' · '+esc(macau.task.start)+'–'+esc(macau.task.end) : '跟阿晴一起核对人事通知、外雇证状态和酒店排班。'}</p>
+    <div class="actions end">${macau.task ? '<button class="btn quiet" data-action="macau-new">重新体验</button><button class="btn primary" data-action="macau-task">查看珠澳行动卡</button>' : '<button class="btn primary" data-action="macau-new">试用珠澳示例</button>'}</div>
+  </section>`;
+}
+
+const macauSample = '酒店人事通知：聘用许可已获准续期，外雇证还需跟进，暂未确认是否递交或是否要本人到场。我的外雇证于 2026-12-12 到期。计划 2026-12-08 14:00–15:30 处理，当天 15:00 到岗。';
+const macauKey = 'baywise-macau-v1';
+const macauDefaults = { text: macauSample, draft: null, task: null };
+let macau = { ...macauDefaults };
+try {
+  const saved = JSON.parse(localStorage.getItem(macauKey));
+  if (saved) macau = { ...macauDefaults, ...saved };
+} catch {}
+
+function saveMacau() {
+  try { localStorage.setItem(macauKey, JSON.stringify(macau)); } catch {}
+}
+
+const macauRenewal = 'https://www.gov.mo/zh-hans/services/ps-1477/ps-1477b/';
+const macauGate = 'https://www.fsm.gov.mo/psp/cht/psp_top7_sm_7_9.html';
+
+function macauProfileDetails() {
+  return `<div class="info-row"><span>居住地</span><strong>珠海拱北</strong></div>
+    <div class="info-row"><span>工作</span><strong>澳门酒店前台 · 轮班</strong></div>
+    <div class="info-row"><span>身份</span><strong>内地籍外雇</strong></div>`;
+}
+
+function macauProfile() {
+  return `<section class="card compact"><div class="card-head"><h2>阿晴的珠澳档案</h2>${pill('示例档案')}</div>${macauProfileDetails()}</section>`;
+}
+
+function macauHome() {
+  return header('珠澳 · 今日安排', '下一步，一眼就清楚。', '查看阿晴的办理安排和珠澳通勤提示。') + `
+    <div class="grid"><div class="stack">${macauEntry()}
+      <section class="card"><div class="card-head"><h2>常用通勤</h2><button class="source" data-action="commute">查看通勤</button></div><h3>珠海拱北 · 澳门酒店</h3></section>
+    </div><aside class="stack">${macauProfile()}</aside></div>`;
+}
+
+function macauInput() {
+  return header('珠澳 · 新增事务','先整理人事通知','把雇主的消息、证件期限和当日排班放在一起核对。',pill('示例档案')) + `
+    <div class="grid"><section class="card">
+      ${progressSteps(0)}
+      <div class="card-head"><h2>酒店人事消息和个人备注</h2>${samplePicker()}</div>
+      <label for="macau-notice">通知或个人备注</label>
+      <textarea id="macau-notice" maxlength="1200">${esc(macau.text)}</textarea>
+      <div class="actions"><span class="small muted">${document.body.dataset.ai === 'on' ? '整理会将通知文本发送至知乎直答，请使用示例或去标识文本。' : '示例内容可修改，无需真实证件。'}</span><button class="btn primary" data-action="macau-organize">帮我整理</button></div>
+    </section><aside class="stack">${macauProfile()}</aside></div>`;
+}
+
+function macauScheduleFields(plan) {
+  return `<div class="form-row">
+    <div class="field"><label for="macau-date">计划办理日期</label><input id="macau-date" type="date" value="${esc(plan.date)}"></div>
+    <div class="field"><label for="macau-work">同日到岗时间</label><input id="macau-work" type="time" value="${esc(plan.work)}"></div>
+  </div><div class="form-row">
+    <div class="field"><label for="macau-start">计划开始</label><input id="macau-start" type="time" value="${esc(plan.start)}"></div>
+    <div class="field"><label for="macau-end">计划结束</label><input id="macau-end" type="time" value="${esc(plan.end)}"></div>
+  </div>`;
+}
+
+function macauReview() {
+  const plan = macau.draft;
+  return header('珠澳 · 核对信息','先确认这几件事。','人事消息、证件期限和你的候选安排分开记录。') + `
+    <div class="grid"><section class="card">${progressSteps(1)}
+    <div class="callout neutral">
+      <h3>聘用许可 · ${plan.hiringReported ? '消息提到已获准续期' : '消息未明确续期结果'}</h3>
+      <p>外雇证是否提交或获批、本人是否要到场、适用渠道，均待向人事确认。</p>
+    </div>
+    <div class="field" style="margin-top:20px"><label for="macau-expiry">外雇证到期日 <span class="field-tag">按证件核对，可留空</span></label><input id="macau-expiry" type="date" value="${esc(plan.expiry)}"></div>
+    ${macauScheduleFields(plan)}
+    <div class="actions end"><button class="btn secondary" data-action="macau-back">返回修改原文</button><button class="btn primary" data-action="macau-create">确认并生成珠澳行动卡</button></div>
+    </section><aside class="stack">${macauProfile()}${noticeAnalysis(plan.analysis)}<section class="card compact"><h2>原始消息</h2><p class="small muted" style="margin-top:12px;white-space:pre-wrap">${esc(plan.text)}</p></section></aside></div>`;
+}
+
+function macauWarnings(plan) {
+  const overlap = plan.date && plan.start && plan.end && plan.work && plan.end > plan.start;
+  const timing = !overlap ? '<div class="callout neutral"><h3>时间资料待补充</h3><p>请确认办理日期、起止时段和同日到岗时间。</p></div>'
+    : conflict(plan) ? `<div class="callout danger"><h3>现场办理时段与上班重叠</h3><p>${esc(plan.start)}–${esc(plan.end)} 与 ${esc(plan.work)} 到岗重叠，请和人事确认办理时段及排班。</p></div>`
+    : '<div class="callout success"><h3>未发现直接时间重叠</h3><p>仍需核对本人是否要到场，以及通关与接驳时间。</p></div>';
+  const remaining = plan.expiry && plan.date ? (Date.parse(plan.expiry) - Date.parse(plan.date)) / 86400000 : Number.NaN;
+  let gate = '补填外雇证到期日与计划日期，再核对自助通关条件。';
+  if (Number.isFinite(remaining)) {
+    if (remaining < 0) gate = '候选日期晚于填写的外雇证到期日。请向人事或治安警察局确认续期及通关安排。';
+    else if (remaining <= 7) gate = '候选日期落在外雇证有效期届满前 7 日的核对范围。请按官方说明确认自助通关条件，并预留人工通关时间。';
+    else gate = '候选日期在本示例的临期核对范围之外。出门前仍可核对当日口岸和通关条件。';
+  }
+  return `<div class="stack">${timing}<div class="callout neutral"><h3>自助通关条件</h3><p>${gate}</p><p><a href="${macauGate}" target="_blank" rel="noopener noreferrer">澳门治安警察局 · 自助过关说明</a></p></div></div>`;
+}
+
+function macauTask() {
+  const plan = macau.task;
+  return header('珠澳 · 事务行动卡','澳门外雇证续期','先与人事确认申办进度，再安排现场办理与到岗。',pill(plan.saved ? '已保存候选安排' : '候选安排',plan.saved ? 'green' : 'blue')+pill('示例数据'))+`
+    <div class="grid task-grid"><div class="stack">
+      <section class="card">${progressSteps(2)}
+        <div class="card-head"><h2>现在先做什么</h2>${sourceBtn('macau-source')}</div>
+        <div class="next-step"><h3>先问人事</h3><p>确认外雇证是否已递交、何时能获知结果，以及下一步由谁申办。</p></div>
+        <div class="next-step" style="margin-top:12px"><h3>本人要做</h3><p>确认是否需要到场、要带什么，并核对当日排班与通关条件。</p></div>
+      </section>
+      <section class="card"><div class="card-head"><h2>办理与出勤安排</h2><button class="source" data-action="macau-schedule">调整安排</button></div>
+        ${macauWarnings(plan)}
+        <div class="schedule"><time class="schedule-clock">${esc(plan.start)}</time><div><h3>${dateLabel(plan.date)} · 候选办理</h3><p>结束时间 ${esc(plan.end)} · 渠道待确认</p></div></div>
+        <div class="schedule"><time class="schedule-clock">${esc(plan.work)}</time><div><h3>澳门酒店到岗</h3><p>来自示例排班，可修改</p></div></div>
+        <div class="actions end"><button class="btn secondary" data-action="macau-schedule">调整办理与到岗时间</button></div>
+      </section>
+    </div><aside class="stack task-side">${macauProfile()}
+      <section class="card compact"><div class="card-head"><h2>证件进度</h2>${mascotMark()}</div>
+        <div class="info-row"><span>聘用许可</span><strong>${plan.hiringReported ? '消息提到已获准续期' : '待确认'}</strong></div>
+        <div class="info-row"><span>外雇证续期</span><strong>是否递交或获批待确认</strong></div>
+        <div class="info-row"><span>外雇证到期</span><strong>${plan.expiry ? dateLabel(plan.expiry) : '未填日期'}</strong></div>
+      </section>
+      ${noticeAnalysis(plan.analysis)}
+    </aside></div>`;
+}
+
+function readMacauSchedule() {
+  return Object.fromEntries(['date','start','end','work'].map(key => [key, document.getElementById('macau-'+key).value]));
+}
+
+function confirmMacauSchedule() {
+  const plan = readMacauSchedule();
+  if (!plan.date || !plan.start || !plan.end || !plan.work || plan.end <= plan.start) {
+    toast('请填写完整时间，结束需晚于开始');
+    return null;
+  }
+  return plan;
+}
+
+const commuteRoutes = [
+  {
+    id: 'mtr',
+    name: '口岸 + 港铁',
+    badge: '更稳妥 · 缓冲足',
+    tone: 'green',
+    buffer: 15,
+    nodes: '福田口岸 → 落马洲 → 金钟 → 湾仔',
+    segments: [
+      ['深圳福田 → 福田口岸', 8],
+      ['福田口岸查验及候车', 12],
+      ['落马洲 → 金钟 · 东铁线', 50],
+      ['金钟 → 湾仔 · 接驳及步行', 10],
+    ],
+  },
+  {
+    id: 'hsr',
+    name: '高铁 + 市内接驳',
+    badge: '速度快 · 需赶车',
+    tone: 'amber',
+    buffer: 8,
+    nodes: '福田站 → 香港西九龙 → 湾仔',
+    segments: [
+      ['深圳福田 → 福田站', 6],
+      ['福田站进站及候车', 12],
+      ['福田站 → 香港西九龙 · 高铁', 14],
+      ['香港西九龙出站查验', 16],
+      ['香港西九龙 → 湾仔 · 接驳及步行', 17],
+    ],
+  },
+];
+
+const routePoseByTone = { green: 'relaxed', amber: 'rushing' };
+
+const commuteExperiences = {
+  shuttle: {
+    title: '把出站后的接驳也算进去',
+    takeaway: '这位知友从深圳北乘高铁到香港，再到铜锣湾上班。比对你自己的路线时，记得检查西九龙出站后到办公室这一段。',
+    author: '伊然大管家',
+    date: '2020-02-26',
+    url: 'https://www.zhihu.com/en/answer/1038978507',
+    action: '定位到市内接驳',
+  },
+  buffer: {
+    title: '把通关和候车都算进门到门',
+    takeaway: '这位知友按深圳湾巴士的经历拆开计算了接驳、过关和等车。路线和这里不同，可以用同样的方式核对自己的候车环节和额外缓冲。',
+    author: '北京小小在香港',
+    date: '2020-03-12',
+    url: 'https://www.zhihu.com/en/answer/1073582092',
+    action: '定位到候车和缓冲',
+  },
+};
+
+function experienceContent(key) {
+  const story = commuteExperiences[key];
+  return `<div>
+    <h3>${story.title}</h3>
+    <p>${story.takeaway}</p>
+    <p class="small community-meta community-attribution">
+      <span>${story.author} · 更新于 <time datetime="${story.date}">${story.date}</time></span>
+      <a class="community-link" href="${story.url}" target="_blank" rel="noopener noreferrer">查看知乎原文</a>
+    </p>
+    <button type="button" class="btn secondary" data-route-check="${key}" aria-controls="route-detail">${story.action}</button>
+  </div>`;
+}
+
+function routeExperiences(route) {
+  const isHighSpeed = route.id === 'hsr';
+  return `
+    <p class="small community-kicker">知乎社区经验 · 历史个案</p>
+    ${experienceContent(isHighSpeed ? 'shuttle' : 'buffer')}
+    ${isHighSpeed ? `<details><summary>再看一条关于过关和候车的经验</summary>${experienceContent('buffer')}</details>` : ''}
+    <p class="small community-meta">来源核对于 <time datetime="2026-12-07">2026-12-07</time> · 示例耗时以分段行程为准</p>`;
+}
+
+function availableRoutes() {
+  const destination = state.office.trim().replace(/\s+/g, '');
+  const origin = state.home.trim().replace(/\s+/g, '');
+  if (!/^(?:香港)?湾仔区?$/.test(destination)) return [];
+  if (/^(?:深圳市?)?福田区?$/.test(origin)) return commuteRoutes;
+  if (!/^(?:深圳市?)?罗湖区?$/.test(origin)) return [];
+
+  return [
+    {
+      ...commuteRoutes[0],
+      nodes: '罗湖口岸 → 罗湖站 → 金钟 → 湾仔',
+      segments: [
+        ['深圳罗湖 → 罗湖口岸', 9],
+        ['罗湖口岸查验及候车', 14],
+        ['罗湖站 → 金钟 · 东铁线', 49],
+        commuteRoutes[0].segments[3],
+      ],
+    },
+    {
+      ...commuteRoutes[1],
+      nodes: '深圳罗湖 → 福田站 → 香港西九龙 → 湾仔',
+      segments: [['深圳罗湖 → 福田站 · 市内接驳', 22], ...commuteRoutes[1].segments.slice(1)],
+    },
+  ];
+}
+
+function commuteMascot() {
+  return `<details class="card compact mascot-feature">
+    <summary><span><strong>小看山的出门清单</strong><span class="small">查看通勤提醒</span></span>${mascotMark()}</summary>
+    <ul class="small">
+      <li>查口岸开放安排和当日交通情况。</li>
+      <li>乘高铁时，核对车次并预留进站与查验时间。</li>
+      <li>把接驳、步行与缓冲算进门到门时间。</li>
+    </ul>
+  </details>`;
+}
+
+function routeMinutes(route) {
+  return route.segments.reduce((total, [, minutes]) => total + minutes, 0);
+}
+
+function routeDetail(route) {
+  const [hours, minutes] = state.work.split(':').map(Number);
+  const departure = hours * 60 + minutes - routeMinutes(route) - route.buffer;
+  const minuteOfDay = (departure + 1440) % 1440;
+  const clock = [Math.floor(minuteOfDay / 60), minuteOfDay % 60]
+    .map(value => String(value).padStart(2, '0')).join(':');
+  return `
+    <div class="card-head">
+      <h3>${route.name} · 分段行程</h3>
+      <span class="small muted">共 ${routeMinutes(route)} min · <span class="route-buffer" data-route-part="buffer" tabindex="-1">另留 ${route.buffer} min 缓冲</span></span>
+    </div>
+    <ol class="route-segments">${route.segments.map(([name, duration], index) => `
+      <li data-route-part="${index === route.segments.length - 1 ? 'shuttle' : /查验|候车/.test(name) ? 'waiting' : 'travel'}" tabindex="-1">
+        <span class="small">${name}</span><span class="route-minutes">${duration} min</span>
+      </li>`).join('')}
+    </ol>
+    <p class="route-departure">示例出发时间 <strong>${departure < 0 ? '前一天 ' : ''}${clock}</strong> · ${esc(state.work)} 到岗</p>`;
+}
+
+function commuteView() {
+  const routes = availableRoutes();
+  const selectedRoute = routes.find(route => route.id === state.selectedRoute) ?? routes[0];
+  const cards = routes.map(route => `
+    <button class="route" data-route="${route.id}" type="button" aria-pressed="${route === selectedRoute}" aria-controls="route-detail">
+      <span class="route-name">${route.name}</span>
+      <span class="route-aside">
+        ${pill(route.badge, route.tone)}
+        <span class="route-mascot ${routePoseByTone[route.tone] ?? 'regular'}" aria-hidden="true"></span>
+      </span>
+      <span class="route-time">~${routeMinutes(route)} <span>min</span></span>
+      <span class="route-meta">${route.nodes} · 另留 ${route.buffer} min</span>
+    </button>`).join('');
+  return header('港深 · 通勤比较', '比较两条跨境路线。', esc(state.home)+' → '+esc(state.office)+' · 工作日 '+esc(state.work)+' 到岗。') + `
+    <div class="grid">
+      <section class="card">
+        <div class="card-head"><h2>门到门耗时</h2>${pill('示例数据')}</div>
+        ${selectedRoute ? `${cards}
+          <section class="route-detail" id="route-detail" aria-label="所选路线分段行程" aria-live="polite">${routeDetail(selectedRoute)}</section>
+          <section class="community-experience" id="route-experiences" aria-label="知友通勤经验">${routeExperiences(selectedRoute)}</section>`
+          : '<div class="callout neutral"><h3>这个起终点还没有路线样本</h3><p>已保留你填写的地点。本版提供深圳福田或罗湖至香港湾仔的两组示例。</p><button class="source" data-action="profile">编辑通勤地点</button></div>'}
+        <div class="actions">
+          <span class="small muted">总耗时含等候与接驳，缓冲另计。</span>
+          <button class="btn primary" data-action="${state.created ? 'open-task' : 'new'}">${state.created ? '返回当前事务' : '处理一件事务'}</button>
+        </div>
+      </section>
+      <aside class="stack">
+        ${profileCard()}
+        ${state.created ? `
+          <section class="card compact">
+            <h2>关联办理安排</h2>
+            <p class="small muted" style="margin-top:12px">${dateLabel(state.date)} · ${state.start}—${state.end}</p>
+            <div class="badge-row" style="margin-top:15px">${pill(state.off ? '当天不出勤' : '需协调到岗', state.off ? 'green' : 'amber')}</div>
+            <button class="btn quiet" data-action="schedule">修改安排</button>
+          </section>` : ''}
+        ${commuteMascot()}
+      </aside>
+    </div>`;
+}
+
+function macauCommute() {
+  return header('珠澳 · 通勤安排', '珠海拱北至澳门', '结合当天的酒店排班安排过关。') + `
+    <div class="grid"><section class="card">
+      <div class="card-head"><h2>过关前核对</h2>${pill('示例数据')}</div>
+      <p class="muted">阿晴按酒店排班到岗。出发前可核对口岸开放时间及自助通关条件。</p>
+      <p class="small muted" style="margin-top:12px">珠澳暂无路线耗时样本。可切换至港深查看两条路线的分段比较。</p>
+      <div class="actions"><a class="source" href="${macauGate}" target="_blank" rel="noopener noreferrer">澳门治安警察局 · 自助过关说明</a><button class="btn primary" data-action="hk-commute">查看港深路线</button></div>
+    </section><aside class="stack">${macauProfile()}${commuteMascot()}</aside></div>`;
+}
+
+document.addEventListener('click', event => {
+  const check = event.target.closest('[data-route-check]');
+  if (check) {
+    const detail = document.getElementById('route-detail');
+    const parts = check.dataset.routeCheck === 'shuttle' ? ['shuttle'] : ['waiting', 'buffer'];
+    detail.querySelectorAll('[data-route-part]').forEach(node => {
+      node.toggleAttribute('data-community-highlight', parts.includes(node.dataset.routePart));
+    });
+    const firstMatch = detail.querySelector('[data-community-highlight][data-route-part="' + parts[0] + '"]');
+    firstMatch.focus({ preventScroll: true });
+    firstMatch.scrollIntoView({ block: 'nearest' });
+    return;
+  }
+  const card = event.target.closest('[data-route]');
+  if (!card || card.getAttribute('aria-pressed') === 'true') return;
+  const route = availableRoutes().find(item => item.id === card.dataset.route);
+  if (!route) return;
+
+  state.selectedRoute = route.id;
+  document.querySelectorAll('[data-route]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button === card));
+  });
+  document.getElementById('route-detail').innerHTML = routeDetail(route);
+  document.getElementById('route-experiences').innerHTML = routeExperiences(route);
+  persist();
+});
+function render() {
+  const active = view === 'home' || view === 'commute' ? view : 'tasks';
+  const navItems = [['home', '今日'], ['tasks', '事务'], ['commute', '通勤']];
+  const navigation = navItems.map(([target, label]) => `
+    <button data-nav="${target}" ${target === active ? 'class="active" aria-current="page"' : ''}>${label}</button>`
+  ).join('');
+  const profile = profiles[demoRegion];
+  const views = { home: demoRegion === 'macau' ? macauHome : homeView, commute: demoRegion === 'macau' ? macauCommute : commuteView, list: listView, task: taskView, 'macau-input': macauInput, 'macau-review': macauReview, 'macau-task': macauTask };
+  const currentView = view === 'new' ? (state.stage === 'review' ? reviewView : inputView) : views[view];
+  document.getElementById('app').innerHTML = `
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand"><span class="mark">${icon('layers')}</span><div class="brand-text"><span>Baywise · 湾里有数</span><small>湾区跨境事务与通勤助手</small></div></div>
+        <nav class="nav" aria-label="主导航">${navigation}</nav>
+        <button class="profile" data-action="profile" aria-label="我的跨境档案 · ${profile.name}" aria-haspopup="dialog">
+          <span class="avatar" aria-hidden="true">${profile.initial}</span><span class="small">${profile.name}</span>
+        </button>
+      </header>
+      <main class="main">
+        <div class="content">
+          ${currentView()}
+          <footer class="bottomnote">
+            <span class="version">交互预览 · 示例数据</span>
+            <button class="source" data-action="reset">重置当前示例</button>
+          </footer>
+        </div>
+      </main>
+    </div>`;
+  persist();
+}
+function toast(t){document.querySelector('.toast')?.remove();const el=document.createElement('div');el.className='toast';el.setAttribute('role','status');el.textContent=t;document.body.append(el);setTimeout(()=>el.remove(),3000)}
+function profileOptions() {
+  return `<div class="profile-options" role="group" aria-label="选择示例档案">${Object.entries(profiles).map(([key, profile]) => `
+    <button type="button" class="profile-option" data-action="switch-profile" data-region="${key}" aria-pressed="${demoRegion === key}">${profile.area} · ${profile.name}</button>`).join('')}</div>`;
+}
+function openModal(type, returnFocus = document.activeElement){modal=type;previousFocus=returnFocus;const title={schedule:'调整办理安排',source:'这条信息的依据','macau-source':'珠澳 · 查看依据','macau-schedule':'调整珠澳办理安排',profile:'我的跨境档案',progress:'记录办理进度',reset:'重置示例'}[type];let body='',actions='';if(type==='schedule'){body=`<p class="muted" style="margin-bottom:22px">修改候选时间，先看与出勤的关系，再保存安排。</p><div class="field"><label for="edit-date">计划日期</label><input id="edit-date" type="date" value="${state.date}"></div><div class="form-row"><div class="field"><label for="edit-start">开始时间</label><input id="edit-start" type="time" value="${state.start}"></div><div class="field"><label for="edit-end">结束时间</label><input id="edit-end" type="time" value="${state.end}"></div></div><label class="checkbox-label"><input type="checkbox" id="edit-off" ${state.off?'checked':''}><span>我已确认当天不出勤<span class="small muted" style="display:block">例如已获批的休假，不能仅凭办理计划推断。</span></span></label><div id="schedule-preview"></div><div class="sep"></div><div class="badge-row">${pill('办理时段待确认','amber')}</div><p class="help">保存的是候选安排，还需要核对办理渠道和可用时段。</p>`;actions=`<button class="btn secondary" data-action="close">取消</button><button class="btn primary" data-action="save-schedule">保存候选安排</button>`}
+if(type==='source'){body=`<div class="badge-row">${pill('待核对')}</div><p style="margin:20px 0">当前行动卡用于确认交互。清单没有被标记为已经核实的正式要求。</p><section class="card compact" style="box-shadow:none"><h3>官方信息入口</h3><p class="small muted" style="margin:10px 0">办理时需匹配个人身份、地区及适用渠道。</p><p><a href="https://www.immd.gov.hk/hkt/forms/hk-visas/extension-of-stay.html" target="_blank" rel="noopener noreferrer">香港入境事务处 · 延长逗留期限</a></p><p style="margin-top:15px"><a href="https://www.nia.gov.cn/n741440/n741587/n1316094/n1355872/c1559612/content.html" target="_blank" rel="noopener noreferrer">国家移民管理局 · 往来港澳通行证和签注签发服务指南</a></p><p style="margin-top:15px"><a href="https://ga.sz.gov.cn/" target="_blank" rel="noopener noreferrer">深圳公安 · 核对本地办理入口</a></p></section><div class="aside-note">核对日期：2026-12-06。香港延期许可与内地逗留签注分别办理。具体材料和受理方式请按身份、证件状态及办理地点核对。</div>`;actions=`<button class="btn primary" data-action="close">返回行动卡</button>`}
+if(type==='macau-source'){
+  body=`<section class="card compact"><h3>外雇证续期与申办方</h3><p class="small muted">核对聘用许可与外雇证分别走到哪一步。个人通过「一户通」确认续期的范围有限，请按身份核对。</p><a href="${macauRenewal}" target="_blank" rel="noopener noreferrer">澳门政府 · 外地雇员身份认别证续期</a></section><section class="card compact" style="margin-top:14px"><h3>临期与自助通关</h3><p class="small muted">核对外雇证有效期与自助通道使用条件。</p><a href="${macauGate}" target="_blank" rel="noopener noreferrer">澳门治安警察局 · 自助过关说明</a></section><p class="aside-note">来源核对日期：2026-12-06。页面日期与排班均为示例。</p>`;
+  actions='<button class="btn primary" data-action="close">返回行动卡</button>';
+}
+if(type==='macau-schedule'){
+  body=`${macauScheduleFields(macau.task)}<div id="macau-preview" aria-live="polite">${macauWarnings(macau.task)}</div>`;
+  actions='<button class="btn secondary" data-action="close">取消</button><button class="btn primary" data-action="macau-save">保存候选安排</button>';
+}
+if(type==='profile'){
+  body = profileOptions();
+  if (demoRegion === 'macau') {
+    body += `${macauProfileDetails()}<p class="help">阿晴按酒店轮班到岗，可在核对事务时填写当天的到岗时间。</p>`;
+    actions = '<button class="btn secondary" data-action="close">关闭</button><button class="btn primary" data-action="open-macau-input">前往珠澳示例</button>';
+  } else {
+    body += `<p class="muted" style="margin-bottom:22px">只记录安排所需的信息，不需要完整证件号码。</p><div class="field"><label for="edit-home">居住地</label><input id="edit-home" value="${esc(state.home)}"></div><div class="field"><label for="edit-office">工作地</label><input id="edit-office" value="${esc(state.office)}"></div><div class="field"><label for="edit-work">工作日到岗时间</label><input id="edit-work" type="time" value="${state.work}"></div>${pill('内地籍 · 在港受雇','blue')}<p class="help">当前使用模拟档案，身份适用条件尚待补齐。</p>`;
+    actions = '<button class="btn secondary" data-action="close">取消</button><button class="btn primary" data-action="save-profile">保存档案</button>';
+  }
+}
+if(type==='progress'){body=`<p class="muted" style="margin-bottom:22px">记录你实际完成的步骤，不自动确认官方审批结果。</p><div class="field"><label for="edit-status">当前进度</label><select id="edit-status">${['准备中','待办理','办理中','已完成'].map(v=>`<option ${v===state.status?'selected':''}>${v}</option>`).join('')}</select></div><div class="field"><label for="edit-note">补充记录</label><textarea id="edit-note" placeholder="例如：已核对办理渠道，下一步确认可预约时段。">${esc(state.note)}</textarea></div><p class="help">将标注为你自行更新的记录。</p>`;actions=`<button class="btn secondary" data-action="close">取消</button><button class="btn primary" data-action="save-progress">保存记录</button>`}
+if(type==='reset'){body='<p>这会清除当前浏览器中的模拟任务和档案修改，恢复最初示例。</p>';actions='<button class="btn secondary" data-action="close">保留修改</button><button class="btn primary" data-action="confirm-reset">重置示例</button>'}
+document.getElementById('overlays').innerHTML=`<div class="modal-backdrop"><section class="drawer" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div class="drawer-head"><h2 id="dialog-title">${title}</h2><button class="close" data-action="close" aria-label="关闭面板">${icon('close')}</button></div><div class="drawer-body">${body}</div><div class="actions end">${actions}</div></section></div>`;document.body.style.overflow='hidden';requestAnimationFrame(()=>{document.querySelector('.modal-backdrop').classList.add('open');document.querySelector('.drawer .close').focus()});if(type==='schedule')updateSchedulePreview()}
+function closeModal(){document.getElementById('overlays').innerHTML='';document.body.style.overflow='';modal=null;if(previousFocus?.isConnected)previousFocus.focus()}
+function updateSchedulePreview(){const d={date:document.getElementById('edit-date').value,start:document.getElementById('edit-start').value,end:document.getElementById('edit-end').value,work:state.work,off:document.getElementById('edit-off').checked};document.getElementById('schedule-preview').innerHTML=conflict(d)?`<div class="callout danger"><h3>仍与 ${state.work} 到岗重叠</h3><p>候选时间 ${d.start}—${d.end}，请调整时间或确认当天的出勤安排。</p></div>`:`<div class="callout success"><h3>${d.off?'与工作安排不再冲突':'未发现直接时间重叠'}</h3><p>${d.off?'当天不出勤，不再默认安排上班路线。':'仍需核对接驳与通关所需时间。'}办理时段仍待确认。</p></div>`}
+function go(nextView, region = demoRegion) {
+  if (nextView.startsWith('macau-')) region = 'macau';
+  if (nextView === 'new' || nextView === 'task') region = 'hk';
+  demoRegion = region;
+  try { localStorage.setItem(profileKey, demoRegion); } catch {}
+  view = nextView;
+  render();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelector('.content').animate(
+      [{ opacity: .72, transform: 'translateY(4px)' }, { opacity: 1, transform: 'translateY(0)' }],
+      { duration: 180, easing: 'ease-out' }
+    );
+  }
+}
+
+function loadDemoSample(region, focusOrganize = false) {
+  if (region === 'macau') {
+    Object.assign(macau, { text: macauSample, draft: null });
+    saveMacau();
+    go('macau-input');
+  } else {
+    Object.assign(state, { text: sample, stage: 'input', reviewFields: null, draftAnalysis: null });
+    go('new');
+  }
+  const next = focusOrganize ? document.querySelector('[data-action="organize"]')
+    : document.getElementById(region === 'macau' ? 'macau-notice' : 'notice');
+  next.focus({ preventScroll: !focusOrganize });
+  toast(focusOrganize ? '已填入港深示例，下一步点「帮我整理」。' : `已填入${profiles[region].area}示例`);
+}
+async function analyzeNotice(text, button) {
+  if (document.body.dataset.ai !== 'on') return { result: null, failed: false };
+  button.disabled = true;
+  const label = button.textContent;
+  button.textContent = '正在整理…';
+  try {
+    const response = await fetch('/api/organize', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ notice: text }),
+    });
+    if (!response.ok) throw new Error('整理失败');
+    return { result: await response.json(), failed: false };
+  } catch {
+    return { result: null, failed: true };
+  } finally {
+    button.disabled = false;
+    button.textContent = label;
+  }
+}
+
+function noticeTimes(text) {
+  const date = text.match(/20\d{2}-\d{2}-\d{2}/)?.[0];
+  const timePattern = '([01]?[0-9]|2[0-3]):[0-5][0-9]';
+  const range = text.match(new RegExp(`(?<![0-9])(${timePattern})\\s*[—–~-]\\s*(${timePattern})(?![0-9])`));
+  const work = text.match(new RegExp(`(?<![0-9])(${timePattern})\\s*到岗`));
+  return {
+    date: date ?? '',
+    start: range?.[1].padStart(5, '0') ?? '',
+    end: range?.[3].padStart(5, '0') ?? '',
+    work: work?.[1].padStart(5, '0') ?? '',
+  };
+}
+
+function noticeLocations(text) {
+  const home = text.match(/(?:^|[,，。；;\s])(?:我)?(?:现)?(?:居住|住)(?:在)?\s*([^，。；;、,\n]{1,24})/u)?.[1]?.trim();
+  const office = text.match(/(?:在|于)\s*(香港[^，。；;、,\n]{1,18}?)(?:\s*上班|\s*工作|\s*任职)/u)?.[1]?.trim();
+  return { home: home || state.home, office: office || state.office };
+}
+
+async function organizeNotice(button, isMacau = false) {
+  const input = document.getElementById(isMacau ? 'macau-notice' : 'notice');
+  const text = input.value.trim();
+  if (!text) {
+    toast('先粘贴通知，或写下要办理的事项');
+    input.focus();
+    return;
+  }
+  const { result, failed } = await analyzeNotice(text, button);
+  if (!button.isConnected || input.value.trim() !== text) return;
+  if (isMacau) {
+    const expiry = text.match(/(?:外地雇员身份认别证|外雇证)[^，。；\n]{0,16}?(20\d{2}-\d{2}-\d{2})\s*(?:到期|届满|失效)/u)?.[1] ?? '';
+    const candidate = text.match(/(?:计划|拟于|打算)\s*(20\d{2}-\d{2}-\d{2})/u)?.[1] ?? '';
+    const times = noticeTimes(text);
+    macau.text = text;
+    macau.draft = { ...times, date: candidate, expiry, text, analysis: result, hiringReported: /聘用许可(?:已经|已)?获准续期/.test(text) };
+    saveMacau();
+    go('macau-review');
+  } else {
+    const times = noticeTimes(text);
+    Object.assign(state, {
+      text,
+      reviewFields: {
+        ...times,
+        ...noticeLocations(text),
+        work: times.work || state.work,
+        title: result?.title ?? (text === sample ? defaults.title : state.reviewFields?.title || '跨境事务'),
+      },
+      draftAnalysis: result,
+      stage: 'review',
+    });
+    go('new');
+  }
+  if (failed) toast('知乎直答暂不可用，已用本地规则提取明确时间，请核对其余信息');
+}
+
+document.addEventListener('click',e=>{const picker=document.querySelector('.sample-picker[open]');if(picker&&!picker.contains(e.target))picker.open=false;const nav=e.target.closest('[data-nav]');if(nav){go(nav.dataset.nav==='tasks'?'list':nav.dataset.nav);return}const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action;
+if(a==='start-demo-guide'){
+  if(!shouldShowDemoGuide())return;
+  state.demoGuide='started';
+  loadDemoSample('hk',true);
+  return;
+}
+if(a==='dismiss-demo-guide'){
+  state.demoGuide='dismissed';
+  document.getElementById('demo-guide').hidden=true;
+  document.querySelector('.sample-picker summary').focus({preventScroll:true});
+  persist();
+  return;
+}
+if(a==='load-hk-sample'){loadDemoSample('hk');return}
+if(a==='load-macau-sample'||a==='macau-new'){loadDemoSample('macau');return}
+if(a==='switch-profile'){
+  const region=b.dataset.region;
+  if(region===demoRegion)return;
+  closeModal();
+  go(region==='macau'?'macau-input':'new');
+  openModal('profile',document.querySelector('.topbar .profile'));
+  return;
+}
+if(a==='open-macau-input'){closeModal();go('macau-input');return}
+if(a==='hk-commute'){go('commute','hk');return}
+if(a==='macau-task'){go('macau-task');return}
+if(a==='macau-organize'){organizeNotice(b,true);return}
+if(a==='macau-back'){go('macau-input');return}
+if(a==='macau-create'){const plan=confirmMacauSchedule();if(!plan)return;macau.task={...macau.draft,...plan,expiry:document.getElementById('macau-expiry').value,saved:false};saveMacau();go('macau-task');return}
+if(a==='macau-save'){const plan=confirmMacauSchedule();if(!plan)return;Object.assign(macau.task,plan,{saved:true});saveMacau();closeModal();render();toast('已保存珠澳候选安排');return}
+if(['schedule','source','profile','progress','reset','macau-source','macau-schedule'].includes(a)){openModal(a);return}if(a==='close'){closeModal();return}if(a==='new'){if(demoRegion==='macau'){go('macau-input');return}state.stage='input';state.reviewFields=null;go('new');return}if(a==='back-input'){if(state.reviewFields)state.reviewFields.title=document.getElementById('task-title').value||state.reviewFields.title;state.stage='input';go('new');return}if(a==='organize'){organizeNotice(b);return}if(a==='create'){const fields=['task-title','task-date','task-work','task-start','task-end','task-home','task-office'];if(fields.some(id=>!document.getElementById(id).value.trim())){toast('请补充事务名称、地点与计划时间');return}if(document.getElementById('task-end').value<=document.getElementById('task-start').value){toast('结束时间需晚于开始时间');return}state.home=document.getElementById('task-home').value.trim();state.office=document.getElementById('task-office').value.trim();state.title=document.getElementById('task-title').value.trim();state.date=document.getElementById('task-date').value;state.work=document.getElementById('task-work').value;state.start=document.getElementById('task-start').value;state.end=document.getElementById('task-end').value;state.created=true;state.saved=false;state.taskAnalysis=state.draftAnalysis;state.reviewFields=null;go('task');return}if(a==='open-task'){go('task');return}if(a==='commute'){go('commute');return}if(a==='save-schedule'){let date=document.getElementById('edit-date').value,start=document.getElementById('edit-start').value,end=document.getElementById('edit-end').value;if(!date||!start||!end||end<=start){toast('请确认日期，以及有效的开始、结束时间');return}Object.assign(state,{date,start,end,off:document.getElementById('edit-off').checked,saved:true});closeModal();render();toast('候选安排已保存，办理时段仍待确认');return}if(a==='save-profile'){const home=document.getElementById('edit-home').value.trim(),office=document.getElementById('edit-office').value.trim(),work=document.getElementById('edit-work').value;if(!home||!office||!work){toast('请填写地点与到岗时间');return}Object.assign(state,{home,office,work});closeModal();render();toast('档案已更新');return}if(a==='save-progress'){state.status=document.getElementById('edit-status').value;state.note=document.getElementById('edit-note').value.trim();closeModal();render();toast('已保存你自行更新的进度');return}if(a==='confirm-reset'){state={...defaults,checks:[false,false,false]};macau={...macauDefaults};saveMacau();visibleConflict=null;closeModal();go('new');toast('已恢复初始示例');return}});
+document.addEventListener('input',e=>{
+  if(e.target.id==='notice'){
+    state.text=e.target.value;
+    document.getElementById('demo-guide').hidden=!shouldShowDemoGuide();
+    persist();
+  }
+  if(e.target.id==='macau-notice'){macau.text=e.target.value;saveMacau()}
+  if(modal==='schedule'&&e.target.id.startsWith('edit-'))updateSchedulePreview();
+  if(modal==='macau-schedule'&&e.target.id.startsWith('macau-')){
+    document.getElementById('macau-preview').innerHTML=macauWarnings({...macau.task,...readMacauSchedule()});
+  }
+});
+document.addEventListener('change',e=>{if(e.target.hasAttribute('data-material')){state.checks[Number(e.target.dataset.material)]=e.target.checked;document.getElementById('material-count').textContent=readyCount()+' / 3';persist()}if(modal==='schedule')updateSchedulePreview()});
+document.addEventListener('keydown',e=>{if(!modal){const picker=document.querySelector('.sample-picker[open]');if(e.key==='Escape'&&picker){picker.open=false;picker.querySelector('summary').focus()}return}if(e.key==='Escape'){closeModal();return}if(e.key==='Tab'){const nodes=[...document.querySelectorAll('.drawer button,.drawer a[href],.drawer input,.drawer textarea,.drawer select')].filter(n=>!n.disabled);const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+document.addEventListener('click',e=>{if(e.target.classList.contains('modal-backdrop'))closeModal()});
+render();
+</script>
+</body></html>

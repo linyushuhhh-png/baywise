@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Baywise · 湾里有数，面向港深、珠澳通勤者的湾区跨境事务与通勤助手。">
+  <meta name="theme-color" content="#c4e3fa">
+  <title>Baywise · 湾里有数｜湾区跨境事务与通勤助手</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #fff;
+      background: linear-gradient(160deg, #b6dcf8, #dceefa 56%, #f6efe2);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    }
+    .cover {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+    }
+    .cover-panel {
+      position: relative;
+      container-type: inline-size;
+      width: min(100%, 150vh);
+      width: min(100%, 150svh);
+    }
+    .cover-entry {
+      display: block;
+    }
+    .cover-button:focus-visible { outline: 3px solid #174c73; outline-offset: 4px; }
+    .cover-image { display: block; width: 100%; height: auto; }
+    .cover-button {
+      position: absolute;
+      inset-block-end: clamp(15px, 4.5%, 44px);
+      inset-inline-start: 50%;
+      translate: -50% 0;
+      display: grid;
+      place-items: center;
+      min-height: 48px;
+      padding: 11px 24px;
+      border: 1px solid #ffffff60;
+      border-radius: 999px;
+      background: #162437;
+      box-shadow: 0 7px 22px #152b4640;
+      color: #fff;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .screen-spots {
+      position: absolute;
+      inset: 0 0 auto;
+      aspect-ratio: 3 / 2;
+      pointer-events: none;
+    }
+    .screen-spot {
+      position: absolute;
+      padding: 0;
+      border: 0;
+      border-radius: 14px;
+      background: transparent;
+      color: #173d5b;
+      font: inherit;
+      pointer-events: auto;
+      cursor: pointer;
+      rotate: var(--angle);
+    }
+    .screen-spot:focus-visible { outline: 3px solid #174c73; outline-offset: 3px; }
+    .screen-spot.phone { top: 49%; left: 21.4%; width: 12.6%; height: 47%; --angle: 6deg; }
+    .screen-spot.desktop { top: 42%; left: 45.8%; width: 27.6%; height: 32%; --angle: -11deg; }
+    .spot-mark {
+      position: absolute;
+      translate: -50% -50%;
+      rotate: var(--label-angle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .46em;
+      width: var(--label-width);
+      height: 2.48cqw;
+      border: 1px solid #f6fcffbf;
+      border-radius: 999px;
+      background: linear-gradient(155deg, #e8f7ff, #c9e3f5);
+      color: #28485e;
+      font-size: clamp(6px, 1.03cqw, 16px);
+      font-weight: 720;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    @supports (backdrop-filter: blur(5px)) {
+      .spot-mark {
+        background: linear-gradient(155deg, #f1fbffb8, #c7e3f4cc);
+        backdrop-filter: blur(6px);
+      }
+    }
+    /* Each web label sits over the matching bubble in the artwork. */
+    .screen-spot.phone .spot-mark { left: 53.34%; top: 5.07%; --label-width: 7.67cqw; --label-angle: -.96deg; }
+    .screen-spot.desktop .spot-mark { left: 54.03%; top: -5.54%; --label-width: 12.61cqw; --label-angle: 1.93deg; }
+    .spot-plus {
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex: 0 0 1.45em;
+      height: 1.45em;
+      border-radius: 50%;
+      color: #183a52;
+      background: #f7fcffe8;
+    }
+    .spot-plus::before, .spot-plus::after {
+      content: "";
+      grid-area: 1 / 1;
+      width: .52em;
+      height: .15em;
+      border-radius: 1px;
+      background: currentColor;
+    }
+    .spot-plus::after { rotate: 90deg; }
+    .screen-spot[aria-expanded="true"] .spot-plus { background: #fff; color: #0b6290; }
+    .cover-preview {
+      position: absolute;
+      z-index: 2;
+      width: min(18rem, 44%);
+      margin: 0;
+      padding: 14px 17px;
+      border: 1px solid #fff;
+      border-radius: 17px;
+      background: #f4f9fdfa;
+      color: #182c40;
+      box-shadow: 0 12px 28px #173d5b25;
+      animation: preview-in 150ms ease-out both;
+    }
+    .cover-preview.phone { left: 22%; bottom: 49%; }
+    .cover-preview.desktop { right: 16%; bottom: 58%; }
+    .cover-preview h2 { margin: 0 0 5px; font-size: 1rem; }
+    .cover-preview p { margin: 0; font-size: .9rem; line-height: 1.55; }
+    @keyframes preview-in {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) { .cover-preview { animation: none; } }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    @media (max-width: 620px) and (orientation: portrait) {
+      .cover-panel { width: 100%; text-align: center; }
+      .cover-button { position: static; display: inline-grid; margin: 20px auto 0; translate: none; }
+      .spot-mark {
+        width: max-content;
+        min-height: 27px;
+        padding: 3px 8px;
+        font-size: .75rem;
+      }
+      .cover-preview.phone, .cover-preview.desktop {
+        inset: calc(100% + 15px) auto auto 50%;
+        translate: -50% 0;
+        width: min(28rem, calc(100% - 32px));
+        text-align: start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="cover">
+    <h1 class="sr-only">Baywise · 湾里有数，湾区跨境事务与通勤助手</h1>
+    <div class="cover-panel">
+      <a class="cover-entry" href="/demo" tabindex="-1" aria-hidden="true">
+        <img class="cover-image" src="/assets/baywise-cover.webp"
+          srcset="/assets/baywise-cover-small.webp 1200w, /assets/baywise-cover.webp 3072w"
+          sizes="(min-aspect-ratio: 3/2) 150vh, 100vw"
+          width="3072" height="2048" fetchpriority="high" alt="">
+      </a>
+      <a class="cover-button" href="/demo">进入 Demo</a>
+      <div class="screen-spots">
+        <button hidden class="screen-spot phone" type="button" aria-label="预览通知整理"
+          aria-expanded="false" aria-controls="cover-phone-preview" aria-describedby="cover-phone-description">
+          <span class="spot-mark" aria-hidden="true">通知整理<span class="spot-plus"></span></span>
+        </button>
+        <button hidden class="screen-spot desktop" type="button" aria-label="预览行动计划"
+          aria-expanded="false" aria-controls="cover-desktop-preview" aria-describedby="cover-desktop-description">
+          <span class="spot-mark" aria-hidden="true">行动计划 · 时间冲突<span class="spot-plus"></span></span>
+        </button>
+      </div>
+      <section class="cover-preview phone" id="cover-phone-preview" hidden>
+        <h2>通知整理</h2>
+        <p id="cover-phone-description">贴入一条通知，AI 整理出原文事实和待确认项。确认好时间和信息后，再生成行动卡。</p>
+      </section>
+      <section class="cover-preview desktop" id="cover-desktop-preview" hidden>
+        <h2>行动计划</h2>
+        <p id="cover-desktop-description">核对办理时段与到岗时间。发现重叠时，可以调整候选安排，再比较通勤路线。</p>
+      </section>
+    </div>
+  </main>
+  <script>
+    const hoverEnabled = matchMedia('(hover: hover) and (pointer: fine)');
+    const mobileLayout = matchMedia('(max-width: 620px) and (orientation: portrait)');
+    let current;
+    let pinned = false;
+    let closeTimer;
+
+    function closePreview() {
+      clearTimeout(closeTimer);
+      if (!current) return;
+      current.button.setAttribute('aria-expanded', 'false');
+      current.card.hidden = true;
+      current = undefined;
+      pinned = false;
+    }
+
+    function openPreview(preview, pin = false) {
+      clearTimeout(closeTimer);
+      if (current !== preview) closePreview();
+      current = preview;
+      pinned ||= pin;
+      preview.button.setAttribute('aria-expanded', 'true');
+      preview.card.hidden = false;
+    }
+
+    function closeAfterPointerLeaves(preview) {
+      if (current !== preview || pinned || preview.button.matches(':focus-visible')) return;
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(closePreview, 250);
+    }
+
+    for (const button of document.querySelectorAll('.screen-spot')) {
+      const card = document.getElementById(button.getAttribute('aria-controls'));
+      const preview = { button, card };
+      button.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse' && hoverEnabled.matches && !mobileLayout.matches && (!pinned || current === preview)) {
+          openPreview(preview);
+        }
+      });
+      button.addEventListener('pointerleave', () => closeAfterPointerLeaves(preview));
+      button.addEventListener('focus', () => {
+        if (button.matches(':focus-visible')) openPreview(preview);
+      });
+      button.addEventListener('blur', () => {
+        if (current === preview && !pinned && !button.matches(':hover') && !card.matches(':hover')) closePreview();
+      });
+      button.addEventListener('click', () => {
+        if (current === preview && pinned) closePreview();
+        else openPreview(preview, true);
+      });
+      card.addEventListener('pointerenter', () => clearTimeout(closeTimer));
+      card.addEventListener('pointerleave', () => closeAfterPointerLeaves(preview));
+      button.hidden = false;
+    }
+
+    document.addEventListener('pointerdown', event => {
+      if (current && !current.button.contains(event.target) && !current.card.contains(event.target)) closePreview();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closePreview();
+    });
+  </script>
+</body>
+</html>
